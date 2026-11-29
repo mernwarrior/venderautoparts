@@ -11,13 +11,18 @@ interface User {
   city?: string
   pincode?: string
   role: 'user' | 'admin'
+  userType?: 'retailer' | 'mechanic'
+  points?: number
+  availableBalance?: number
+  totalEarned?: number
+  totalWithdrawn?: number
 }
 
 interface AuthContextType {
   user: User | null
   loading: boolean
   login: (email: string, password: string) => Promise<void>
-  register: (name: string, email: string, password: string, extra?: { phone?: string; address?: string; city?: string; pincode?: string }) => Promise<void>
+  register: (name: string, email: string, password: string, extra?: { phone?: string; address?: string; city?: string; pincode?: string; userType?: 'retailer' | 'mechanic' }) => Promise<void>
   logout: () => Promise<void>
   refreshUser: () => Promise<void>
 }

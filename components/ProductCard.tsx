@@ -23,8 +23,9 @@ export default function ProductCard({ product, addToCart }: ProductCardProps) {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
-      <div className="relative h-48 sm:h-56 lg:h-64 overflow-hidden bg-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 overflow-hidden group">
+      <Link href={`/products/${product._id}`} className="block">
+      <div className="relative h-32 sm:h-44 lg:h-48 overflow-hidden bg-gray-50">
         <Image
           src={imageUrl || '/placeholder.png'}
           alt={product?.title || 'Product image'}
@@ -33,40 +34,41 @@ export default function ProductCard({ product, addToCart }: ProductCardProps) {
           className="object-cover group-hover:scale-110 transition-transform duration-500"
         />
       </div>
+      </Link>
 
-      <div className="p-4 sm:p-6">
-        <div className="text-[10px] sm:text-xs text-gray-500 mb-2 uppercase tracking-wider">
+      <div className="p-3 sm:p-4">
+        <div className="text-[9px] sm:text-[10px] text-gray-500 mb-1.5 uppercase tracking-wider truncate">
           {product.brandTitle} • {product.subCategory}
         </div>
 
-        <h3 className="text-sm sm:text-lg font-bold text-primary-dark mb-2 sm:mb-3 line-clamp-2 h-10 sm:h-14">
+        <h3 className="text-xs sm:text-sm font-bold text-primary-dark mb-2 line-clamp-2 min-h-8">
           {product.title}
         </h3>
 
-        <p className="text-xs sm:text-sm text-gray-600 mb-3 sm:mb-4 line-clamp-2 sm:line-clamp-3">
+        <p className="hidden sm:block text-xs text-gray-600 mb-3 line-clamp-2 min-h-8">
           {product.description}
         </p>
 
-        <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-          <span className="text-base sm:text-xl font-bold text-accent">
+        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
+          <span className="text-sm sm:text-lg font-bold text-accent">
             ₹{product.saleAmount}
           </span>
           <span className="text-xs sm:text-sm text-gray-400 line-through">₹{product.amount}</span>
         </div>
 
-        <div className="flex flex-col gap-2 sm:gap-3">
-          <span className="text-[10px] sm:text-xs text-gray-500">Stock ID: {product.stockId}</span>
+        <div className="flex flex-col gap-2">
+          <span className="text-[9px] sm:text-[10px] text-gray-400 truncate">Stock ID: {product.stockId}</span>
 
           <button
             onClick={handleAddToCart}
-            className="w-full bg-accent text-white py-2 rounded-md hover:bg-accent-dark transition text-xs sm:text-sm"
+            className="w-full bg-accent text-white py-2 rounded-lg hover:bg-accent-dark transition text-[10px] sm:text-xs font-semibold"
           >
             Add To Cart
           </button>
 
           <Link
             href={`/products/${product._id}`}
-            className="text-accent hover:text-accent-dark font-semibold text-xs sm:text-sm flex items-center gap-1"
+            className="text-accent hover:text-accent-dark font-semibold text-[10px] sm:text-xs flex items-center gap-1"
           >
             View Product
             <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

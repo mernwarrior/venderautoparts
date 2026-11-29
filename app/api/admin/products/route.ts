@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json()
     await connectDB()
 
-    const product = await Product.create(body)
+    const product = await Product.create({ ...body, rewardAmount: Number(body.rewardAmount) || 0 })
     return Response.json({ message: 'Product created successfully', product }, { status: 201 })
   } catch (error: any) {
     const status = error.message === 'Unauthorized' ? 401 : error.message === 'Forbidden' ? 403 : 500

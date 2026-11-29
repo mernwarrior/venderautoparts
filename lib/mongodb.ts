@@ -1,9 +1,9 @@
 import mongoose from 'mongoose'
 
-const MONGODB_URI = process.env.MONGO_URI!
+const MONGODB_URI = process.env.MONGODB_URI!
 
 if (!MONGODB_URI) {
-  throw new Error('Please define the MONGO_URI environment variable')
+  throw new Error('Please define the MONGODB_URI environment variable')
 }
 
 interface MongooseCache {
@@ -37,6 +37,10 @@ export async function connectDB() {
       await User.syncIndexes()
       const { default: Order } = await import('@/lib/models/Order')
       await Order.syncIndexes()
+      const { default: Product } = await import('@/lib/models/Product')
+      await Product.syncIndexes()
+      const { default: Withdrawal } = await import('@/lib/models/Withdrawal')
+      await Withdrawal.syncIndexes()
     } catch {
     }
   } catch (e) {

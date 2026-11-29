@@ -14,7 +14,7 @@ export default function HomeClient({ products }: HomeClientProps) {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         {products.length > 0 ? (
           products.map((product) => (
             <ProductCard
@@ -32,7 +32,7 @@ export default function HomeClient({ products }: HomeClientProps) {
         )}
       </div>
 
-      <div className="text-center">
+      <div className="text-center mt-6 sm:mt-8">
         <Link href="/products" className="btn-primary inline-block">
           Explore More
         </Link>

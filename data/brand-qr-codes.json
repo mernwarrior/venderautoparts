@@ -1,0 +1,802 @@
+﻿[
+    {
+        "code":  "RWD0LVSNU",
+        "points":  15,
+        "status":  "Redeemed",
+        "phone":  "9876500001",
+        "redeemedAt":  "2026-11-21",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD0LVSNU"
+    },
+    {
+        "code":  "RWD0TPAC5",
+        "points":  20,
+        "status":  "Redeemed",
+        "phone":  "9876500002",
+        "redeemedAt":  "2026-11-22",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD0TPAC5"
+    },
+    {
+        "code":  "RWD0Y9DOM",
+        "points":  25,
+        "status":  "Redeemed",
+        "phone":  "9876500003",
+        "redeemedAt":  "2026-11-23",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD0Y9DOM"
+    },
+    {
+        "code":  "RWD0YNCXL",
+        "points":  50,
+        "status":  "Redeemed",
+        "phone":  "9876500004",
+        "redeemedAt":  "2026-11-24",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD0YNCXL"
+    },
+    {
+        "code":  "RWD1ERTJ5",
+        "points":  10,
+        "status":  "Redeemed",
+        "phone":  "9876500005",
+        "redeemedAt":  "2026-11-25",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD1ERTJ5"
+    },
+    {
+        "code":  "RWD1SWJCK",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD1SWJCK"
+    },
+    {
+        "code":  "RWD1T2TAL",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD1T2TAL"
+    },
+    {
+        "code":  "RWD2MPNSM",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD2MPNSM"
+    },
+    {
+        "code":  "RWD30T9NT",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD30T9NT"
+    },
+    {
+        "code":  "RWD38DALY",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD38DALY"
+    },
+    {
+        "code":  "RWD3A3ZMF",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD3A3ZMF"
+    },
+    {
+        "code":  "RWD3D5IQV",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD3D5IQV"
+    },
+    {
+        "code":  "RWD3GDPPQ",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD3GDPPQ"
+    },
+    {
+        "code":  "RWD3J2D54",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD3J2D54"
+    },
+    {
+        "code":  "RWD3KX7EE",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD3KX7EE"
+    },
+    {
+        "code":  "RWD3W5UZB",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD3W5UZB"
+    },
+    {
+        "code":  "RWD43D8W3",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD43D8W3"
+    },
+    {
+        "code":  "RWD4ZW9XA",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD4ZW9XA"
+    },
+    {
+        "code":  "RWD58DRC1",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD58DRC1"
+    },
+    {
+        "code":  "RWD5IGQPK",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD5IGQPK"
+    },
+    {
+        "code":  "RWD5LXO6Q",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD5LXO6Q"
+    },
+    {
+        "code":  "RWD60RJIW",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD60RJIW"
+    },
+    {
+        "code":  "RWD65KXVF",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD65KXVF"
+    },
+    {
+        "code":  "RWD6DPBHS",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD6DPBHS"
+    },
+    {
+        "code":  "RWD6T4UFE",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD6T4UFE"
+    },
+    {
+        "code":  "RWD6WKTAK",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD6WKTAK"
+    },
+    {
+        "code":  "RWD6WZS3T",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD6WZS3T"
+    },
+    {
+        "code":  "RWD8G8JDP",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD8G8JDP"
+    },
+    {
+        "code":  "RWD8MDD4V",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD8MDD4V"
+    },
+    {
+        "code":  "RWD8OZCYW",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD8OZCYW"
+    },
+    {
+        "code":  "RWD94874F",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD94874F"
+    },
+    {
+        "code":  "RWD9T84AZ",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD9T84AZ"
+    },
+    {
+        "code":  "RWD9XPSEI",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD9XPSEI"
+    },
+    {
+        "code":  "RWD9XUY41",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWD9XUY41"
+    },
+    {
+        "code":  "RWDA0L725",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDA0L725"
+    },
+    {
+        "code":  "RWDA753LC",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDA753LC"
+    },
+    {
+        "code":  "RWDAFEYUH",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDAFEYUH"
+    },
+    {
+        "code":  "RWDAGL58K",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDAGL58K"
+    },
+    {
+        "code":  "RWDAHXTHV",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDAHXTHV"
+    },
+    {
+        "code":  "RWDAXEQBN",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDAXEQBN"
+    },
+    {
+        "code":  "RWDCQ99CH",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDCQ99CH"
+    },
+    {
+        "code":  "RWDD14VE9",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDD14VE9"
+    },
+    {
+        "code":  "RWDDTJVZH",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDDTJVZH"
+    },
+    {
+        "code":  "RWDDW2PCN",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDDW2PCN"
+    },
+    {
+        "code":  "RWDF75935",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDF75935"
+    },
+    {
+        "code":  "RWDF8CGVY",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDF8CGVY"
+    },
+    {
+        "code":  "RWDG8SBI4",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDG8SBI4"
+    },
+    {
+        "code":  "RWDHAIR4C",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDHAIR4C"
+    },
+    {
+        "code":  "RWDHE7UR2",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDHE7UR2"
+    },
+    {
+        "code":  "RWDHL1N13",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDHL1N13"
+    },
+    {
+        "code":  "RWDI3QK2I",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDI3QK2I"
+    },
+    {
+        "code":  "RWDI64CIY",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDI64CIY"
+    },
+    {
+        "code":  "RWDI7P5TB",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDI7P5TB"
+    },
+    {
+        "code":  "RWDIBLJH7",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDIBLJH7"
+    },
+    {
+        "code":  "RWDID25OW",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDID25OW"
+    },
+    {
+        "code":  "RWDIE6IVW",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDIE6IVW"
+    },
+    {
+        "code":  "RWDIKCIDK",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDIKCIDK"
+    },
+    {
+        "code":  "RWDIOYKL1",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDIOYKL1"
+    },
+    {
+        "code":  "RWDJ2QP89",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDJ2QP89"
+    },
+    {
+        "code":  "RWDJ755NF",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDJ755NF"
+    },
+    {
+        "code":  "RWDJCAT9M",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDJCAT9M"
+    },
+    {
+        "code":  "RWDJIUJV6",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDJIUJV6"
+    },
+    {
+        "code":  "RWDJLTEIY",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDJLTEIY"
+    },
+    {
+        "code":  "RWDJZA7TZ",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDJZA7TZ"
+    },
+    {
+        "code":  "RWDL4ZKLO",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDL4ZKLO"
+    },
+    {
+        "code":  "RWDL6246H",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDL6246H"
+    },
+    {
+        "code":  "RWDM5ZJA8",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDM5ZJA8"
+    },
+    {
+        "code":  "RWDMVIHCW",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDMVIHCW"
+    },
+    {
+        "code":  "RWDNAM148",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDNAM148"
+    },
+    {
+        "code":  "RWDNB4GH2",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDNB4GH2"
+    },
+    {
+        "code":  "RWDOH9SDB",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDOH9SDB"
+    },
+    {
+        "code":  "RWDOKEP7Y",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDOKEP7Y"
+    },
+    {
+        "code":  "RWDOWGZRI",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDOWGZRI"
+    },
+    {
+        "code":  "RWDP0TVHH",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDP0TVHH"
+    },
+    {
+        "code":  "RWDP6VZ41",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDP6VZ41"
+    },
+    {
+        "code":  "RWDPBMYOF",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDPBMYOF"
+    },
+    {
+        "code":  "RWDPHT0HL",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDPHT0HL"
+    },
+    {
+        "code":  "RWDPJA1WJ",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDPJA1WJ"
+    },
+    {
+        "code":  "RWDPUXQPH",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDPUXQPH"
+    },
+    {
+        "code":  "RWDPVS7HZ",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDPVS7HZ"
+    },
+    {
+        "code":  "RWDQ2Y9V8",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDQ2Y9V8"
+    },
+    {
+        "code":  "RWDQ85JSG",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDQ85JSG"
+    },
+    {
+        "code":  "RWDQEWAOU",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDQEWAOU"
+    },
+    {
+        "code":  "RWDR62GDS",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDR62GDS"
+    },
+    {
+        "code":  "RWDRHOCN9",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDRHOCN9"
+    },
+    {
+        "code":  "RWDT0CVS4",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDT0CVS4"
+    },
+    {
+        "code":  "RWDTRP0J4",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDTRP0J4"
+    },
+    {
+        "code":  "RWDUZFK8U",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDUZFK8U"
+    },
+    {
+        "code":  "RWDWJR64D",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDWJR64D"
+    },
+    {
+        "code":  "RWDWM31YI",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDWM31YI"
+    },
+    {
+        "code":  "RWDWNNHJ7",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDWNNHJ7"
+    },
+    {
+        "code":  "RWDX2X18H",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDX2X18H"
+    },
+    {
+        "code":  "RWDXA11DP",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDXA11DP"
+    },
+    {
+        "code":  "RWDXAJI0Y",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDXAJI0Y"
+    },
+    {
+        "code":  "RWDXO9T7E",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDXO9T7E"
+    },
+    {
+        "code":  "RWDXVG0FN",
+        "points":  15,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDXVG0FN"
+    },
+    {
+        "code":  "RWDYTJXEP",
+        "points":  20,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDYTJXEP"
+    },
+    {
+        "code":  "RWDZ1GV0E",
+        "points":  25,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDZ1GV0E"
+    },
+    {
+        "code":  "RWDZCOTOH",
+        "points":  50,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDZCOTOH"
+    },
+    {
+        "code":  "RWDZP08J3",
+        "points":  10,
+        "status":  "Unused",
+        "phone":  "",
+        "redeemedAt":  "",
+        "qrData":  "https://wa.me/919876543210?text=Reward%20Claim%20Code%3A%20RWDZP08J3"
+    }
+]

@@ -2,17 +2,19 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { FaBars, FaTimes, FaPhone, FaEnvelope, FaShoppingCart, FaUser } from 'react-icons/fa';
+import { usePathname } from 'next/navigation';
+import { FaBars, FaTimes, FaPhone, FaEnvelope, FaShoppingCart, FaUser, FaHome, FaStore, FaQrcode, FaClipboardList, FaBox, FaCoins } from 'react-icons/fa';
 
 interface NavbarProps {
   cartCount: number;
-  user?: { name: string; role: string } | null;
+  user?: { name: string; role: string; userType?: string } | null;
 }
 
 export default function Navbar({ cartCount, user }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -92,6 +94,8 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
                     <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2"
                       onMouseLeave={() => setUserMenuOpen(false)}>
                       <Link href="/dashboard" className="block px-4 py-2 hover:bg-gray-100">Dashboard</Link>
+                      {user.userType === 'mechanic' && <Link href="/dashboard/rewards" className="block px-4 py-2 hover:bg-gray-100">QR Rewards / Scan</Link>}
+                      {/* {user.userType === 'mechanic' && <Link href="/dashboard/rewards" className="block px-4 py-2 hover:bg-gray-100">QR Rewards / Scan</Link>} */}
                       {user.role === 'admin' && (
                         <Link href="/admin" className="block px-4 py-2 hover:bg-gray-100">Admin Panel</Link>
                       )}
@@ -115,7 +119,10 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
             </div>
 
             {/* Mobile Menu Button */}
-            <button onClick={toggleMenu} className="md:hidden text-2xl text-primary">
+            <Link href={user ? '/dashboard' : '/login'} aria-label="Profile" className="md:hidden text-xl text-primary p-2">
+              <FaUser />
+            </Link>
+            <button onClick={toggleMenu} className="hidden text-2xl text-primary">
               {isOpen ? <FaTimes /> : <FaBars />}
             </button>
           </div>
@@ -163,6 +170,7 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
                   <Link href="/dashboard" className="block text-gray-700 hover:text-accent font-semibold" onClick={toggleMenu}>
                     Dashboard
                   </Link>
+                  {user.userType === 'mechanic' && <Link href="/dashboard/rewards" className="block text-gray-700 hover:text-accent font-semibold" onClick={toggleMenu}>QR Rewards</Link>}
                   {user.role === 'admin' && (
                     <Link href="/admin" className="block text-gray-700 hover:text-accent font-semibold" onClick={toggleMenu}>
                       Admin Panel
@@ -182,6 +190,33 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
             </div>
           </div>
         )}
+      </nav>
+      <nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 inset-x-0 z-[60] border-t border-gray-200 bg-white/95 backdrop-blur-lg shadow-[0_-4px_20px_rgba(15,23,42,0.08)] safe-area-bottom">
+        <div className="grid grid-cols-5 h-16">
+          {(user?.role === 'admin' ? [
+            { href: '/admin', label: 'Home', icon: FaHome },
+            { href: '/admin/orders', label: 'Orders', icon: FaClipboardList },
+            { href: '/admin/points', label: 'Points', icon: FaCoins },
+            { href: '/admin/products', label: 'Products', icon: FaBox },
+            { href: '/admin/contacts', label: 'Contact', icon: FaEnvelope },
+          ] : user?.userType === 'mechanic' ? [
+            { href: '/', label: 'Home', icon: FaHome },
+            { href: '/dashboard/rewards', label: 'Scan', icon: FaQrcode },
+            { href: '/cart', label: `Cart${cartCount ? ` (${cartCount})` : ''}`, icon: FaShoppingCart },
+            { href: '/dashboard/orders', label: 'Orders', icon: FaClipboardList },
+            { href: '/dashboard', label: 'Profile', icon: FaUser },
+          ] : [
+            { href: '/', label: 'Home', icon: FaHome },
+            { href: '/products', label: 'Shop', icon: FaStore },
+            { href: '/cart', label: `Cart${cartCount ? ` (${cartCount})` : ''}`, icon: FaShoppingCart },
+            ...(!user ? [{ href: '/contact', label: 'Contact', icon: FaPhone }] : []),
+            ...(user ? [{ href: '/dashboard/orders', label: 'Orders', icon: FaClipboardList }] : []),
+            { href: user ? '/dashboard' : '/login', label: 'Profile', icon: FaUser },
+          ]).map((item) => {
+            const active = item.href === '/' ? pathname === '/' : pathname === item.href || pathname.startsWith(`${item.href}/`)
+            return <Link key={item.label} href={item.href} aria-current={active ? 'page' : undefined} className={`flex flex-col items-center justify-center gap-1 text-[11px] font-semibold ${active ? 'text-accent' : 'text-gray-500'}`}><item.icon className="text-lg" />{item.label}</Link>
+          })}
+        </div>
       </nav>
     </>
   );

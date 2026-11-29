@@ -6,7 +6,7 @@ import { createSession } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, password, phone, address, city, pincode } = await req.json()
+    const { name, email, password, phone, address, city, pincode, userType } = await req.json()
 
     if (!name || !email || !password) {
       return Response.json({ message: 'All fields are required' }, { status: 400 })
@@ -14,6 +14,9 @@ export async function POST(req: NextRequest) {
 
     if (password.length < 6) {
       return Response.json({ message: 'Password must be at least 6 characters' }, { status: 400 })
+    }
+    if (userType && !['retailer', 'mechanic'].includes(userType)) {
+      return Response.json({ message: 'Invalid account type' }, { status: 400 })
     }
 
     await connectDB()
@@ -33,6 +36,7 @@ export async function POST(req: NextRequest) {
       city: city || undefined,
       pincode: pincode || undefined,
       role: 'user',
+      userType: userType || 'retailer',
     })
 
     await createSession(user._id.toString(), 'user')
@@ -48,6 +52,11 @@ export async function POST(req: NextRequest) {
         city: user.city,
         pincode: user.pincode,
         role: user.role,
+        userType: user.userType,
+        points: user.points,
+        availableBalance: user.availableBalance,
+        totalEarned: user.totalEarned,
+        totalWithdrawn: user.totalWithdrawn,
       },
     }, { status: 201 })
   } catch (error: any) {

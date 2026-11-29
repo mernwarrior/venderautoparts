@@ -24,7 +24,8 @@ export async function POST(req: NextRequest) {
       return Response.json({ message: 'Invalid email or password' }, { status: 401 })
     }
 
-    await createSession(user._id.toString(), user.role)
+    const role = user.role.toLowerCase() as 'user' | 'admin'
+    await createSession(user._id.toString(), role)
 
     return Response.json({
       message: 'Login successful',
@@ -32,7 +33,12 @@ export async function POST(req: NextRequest) {
         _id: user._id,
         name: user.name,
         email: user.email,
-        role: user.role,
+        role,
+        userType: user.userType,
+        points: user.points,
+        availableBalance: user.availableBalance,
+        totalEarned: user.totalEarned,
+        totalWithdrawn: user.totalWithdrawn,
       },
     })
   } catch (error) {

@@ -1,5 +1,7 @@
 import mongoose, { Schema, Document } from 'mongoose'
 
+export type UserType = 'retailer' | 'mechanic'
+
 export interface IUser extends Document {
   name: string
   email: string
@@ -9,6 +11,11 @@ export interface IUser extends Document {
   city?: string
   pincode?: string
   role: 'user' | 'admin'
+  userType: UserType
+  points: number
+  availableBalance: number
+  totalEarned: number
+  totalWithdrawn: number
   createdAt: Date
   updatedAt: Date
 }
@@ -22,7 +29,12 @@ const UserSchema = new Schema<IUser>(
     address: { type: String, trim: true },
     city: { type: String, trim: true },
     pincode: { type: String, trim: true },
-    role: { type: String, enum: ['user', 'admin'], default: 'user' },
+    role: { type: String, enum: ['user', 'admin'], default: 'user', lowercase: true },
+    userType: { type: String, enum: ['retailer', 'mechanic'], default: 'retailer', lowercase: true },
+    points: { type: Number, default: 0 },
+    availableBalance: { type: Number, default: 0 },
+    totalEarned: { type: Number, default: 0 },
+    totalWithdrawn: { type: Number, default: 0 },
   },
   { timestamps: true }
 )

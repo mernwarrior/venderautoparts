@@ -13,6 +13,8 @@ export default function RegisterPage() {
   const [address, setAddress] = useState('')
   const [city, setCity] = useState('')
   const [pincode, setPincode] = useState('')
+  const [userType, setUserType] = useState<'retailer' | 'mechanic'>('retailer')
+  const [accountTypeOpen, setAccountTypeOpen] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
@@ -28,7 +30,7 @@ export default function RegisterPage() {
     setError('')
     setLoading(true)
     try {
-      await register(name, email, password, { phone, address, city, pincode })
+      await register(name, email, password, { phone, address, city, pincode, userType })
       router.push('/dashboard')
     } catch (err: any) {
       setError(err.message)
@@ -46,6 +48,17 @@ export default function RegisterPage() {
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="md:col-span-2">
+              <span id="userType-label" className="mb-2 block text-sm font-semibold text-gray-700">Account type *</span>
+              <div className="relative min-w-0 max-w-full">
+                <button id="userType" type="button" aria-labelledby="userType-label" aria-expanded={accountTypeOpen} onClick={() => setAccountTypeOpen((open) => !open)} className="flex h-12 w-full min-w-0 max-w-full items-center justify-between rounded-md border border-gray-300 bg-white px-4 text-left text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-accent">
+                  <span className="truncate">{userType === 'retailer' ? 'Retailer' : 'Mechanic'}</span><span aria-hidden="true" className="ml-2 shrink-0">⌄</span>
+                </button>
+                {accountTypeOpen && <div role="group" aria-labelledby="userType-label" className="mt-1 grid w-full min-w-0 max-w-full gap-1 rounded-md border border-gray-200 bg-white p-1 shadow-sm">
+                  {(['retailer', 'mechanic'] as const).map((type) => <button key={type} type="button" onClick={() => { setUserType(type); setAccountTypeOpen(false) }} className={`w-full min-w-0 rounded px-3 py-2 text-left text-sm capitalize hover:bg-gray-100 ${userType === type ? 'font-semibold text-accent' : 'text-gray-700'}`}>{type}</button>)}
+                </div>}
+              </div>
+            </div>
             <div>
               <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">Name *</label>
               <input type="text" id="name" value={name} onChange={(e) => setName(e.target.value)} required

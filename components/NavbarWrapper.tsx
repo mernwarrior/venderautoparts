@@ -8,5 +8,5 @@ export default function NavbarWrapper() {
   const { cartCount } = useCart()
   const { user } = useAuth()
 
-  return <Navbar cartCount={cartCount} user={user ? { name: user.name, role: user.role } : null} />
+  return <Navbar cartCount={cartCount} user={user ? { name: user.name, role: user.role, userType: user.userType } : null} />
 }

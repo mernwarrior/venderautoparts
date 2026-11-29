@@ -1,10 +1,12 @@
 import { connectDB } from './mongodb'
 import Product from './models/Product'
+import { products as catalogueProducts } from '@/data/products'
 
 export async function getProducts() {
   await connectDB()
-  const products = await Product.find().sort({ createdAt: -1 }).lean()
-  return JSON.parse(JSON.stringify(products))
+  const products = await Product.find({ rewardAmount: { $not: { $gt: 0 } } }).sort({ createdAt: -1 }).lean()
+  if (products.length > 0) return JSON.parse(JSON.stringify(products))
+  return catalogueProducts
 }
 
 export async function getProductById(id: string) {

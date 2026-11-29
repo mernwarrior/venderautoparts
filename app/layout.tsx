@@ -27,7 +27,7 @@ export default function RootLayout({
           <CartProvider>
             <ToastProvider>
               <NavbarWrapper />
-              <main className="min-h-screen">{children}</main>
+              <main className="min-h-screen pb-16 md:pb-0">{children}</main>
               <Footer />
             </ToastProvider>
           </CartProvider>

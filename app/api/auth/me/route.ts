@@ -17,6 +17,11 @@ export async function GET() {
         city: user.city,
         pincode: user.pincode,
         role: user.role,
+        userType: user.userType,
+        points: user.points,
+        availableBalance: user.availableBalance,
+        totalEarned: user.totalEarned,
+        totalWithdrawn: user.totalWithdrawn,
       },
     })
   } catch (error) {

@@ -29,6 +29,7 @@ export default function AdminOrders() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
   const [page, setPage] = useState(1)
+  const [openStatusOrder, setOpenStatusOrder] = useState<string | null>(null)
 
   useEffect(() => {
     fetchOrders()
@@ -101,16 +102,18 @@ export default function AdminOrders() {
         <>
           <div className="space-y-4">
             {paginated.map((order) => (
-              <div key={order._id} className="bg-white rounded-lg shadow-md p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
+              <div key={order._id} className="min-w-0 max-w-full overflow-hidden bg-white rounded-lg shadow-md p-4 sm:p-6">
+                <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
                     <span className="font-mono text-sm bg-gray-100 px-2 py-1 rounded">#{order._id.slice(-8)}</span>
-                    <span className="ml-3 text-gray-500 text-sm">{new Date(order.orderDate).toLocaleDateString()}</span>
+                    <span className="text-gray-500 text-sm">{new Date(order.orderDate).toLocaleDateString()}</span>
                   </div>
-                  <select
-                    value={order.status}
-                    onChange={(e) => updateStatus(order._id, e.target.value)}
-                    className={`px-3 py-1 rounded text-sm font-semibold border ${
+                  <div className="relative z-10 w-full min-w-0 sm:ml-auto sm:w-44">
+                  <button
+                    type="button"
+                    aria-expanded={openStatusOrder === order._id}
+                    onClick={() => setOpenStatusOrder(openStatusOrder === order._id ? null : order._id)}
+                    className={`box-border flex w-full min-w-0 max-w-full items-center justify-between gap-2 truncate px-3 py-2 rounded text-sm font-semibold border ${
                       order.status === 'pending' ? 'border-yellow-300 bg-yellow-50' :
                       order.status === 'processing' ? 'border-blue-300 bg-blue-50' :
                       order.status === 'shipped' ? 'border-purple-300 bg-purple-50' :
@@ -118,12 +121,12 @@ export default function AdminOrders() {
                       'border-red-300 bg-red-50'
                     }`}
                   >
-                    <option value="pending">Pending</option>
-                    <option value="processing">Processing</option>
-                    <option value="shipped">Shipped</option>
-                    <option value="delivered">Delivered</option>
-                    <option value="cancelled">Cancelled</option>
-                  </select>
+                    <span className="truncate capitalize">{order.status}</span><span aria-hidden="true">⌄</span>
+                  </button>
+                  {openStatusOrder === order._id && <div className="mt-1 grid w-full max-w-full grid-cols-1 gap-1 rounded-lg border border-gray-200 bg-white p-1 shadow-lg">
+                    {['pending', 'processing', 'shipped', 'delivered', 'cancelled'].map((status) => <button key={status} type="button" onClick={() => { setOpenStatusOrder(null); if (status !== order.status) updateStatus(order._id, status) }} className={`w-full min-w-0 rounded-md px-3 py-2 text-left text-sm capitalize hover:bg-gray-100 ${status === order.status ? 'font-bold text-accent' : 'text-gray-700'}`}>{status}</button>)}
+                  </div>}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">

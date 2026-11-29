@@ -1,15 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { FaTrash, FaMinus, FaPlus, FaShoppingCart, FaArrowLeft } from 'react-icons/fa'
 import { useCart } from './context/CartContext'
 import { useToast } from '@/components/context/ToastContext'
+import { useAuth } from '@/components/context/AuthContext'
 
 export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, clearCart, cartTotal } = useCart()
   const { showToast } = useToast()
+  const { user, loading: authLoading } = useAuth()
+  const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [orderSuccess, setOrderSuccess] = useState(false)
   const [orderError, setOrderError] = useState('')
@@ -24,6 +28,21 @@ export default function CartPage() {
     pincode: '',
   })
 
+  useEffect(() => {
+    const saved = sessionStorage.getItem('checkoutShippingDetails')
+    if (saved) {
+      try { setShippingDetails(JSON.parse(saved)) } catch { sessionStorage.removeItem('checkoutShippingDetails') }
+    }
+    if (user) setShippingDetails((current) => ({
+      firstName: current.firstName || user.name.split(' ')[0] || '',
+      lastName: current.lastName || user.name.split(' ').slice(1).join(' '),
+      address: current.address || user.address || '',
+      mobile: current.mobile || user.phone || '',
+      city: current.city || user.city || '',
+      pincode: current.pincode || user.pincode || '',
+    }))
+  }, [user])
+
   const shippingCharge = cartTotal > 0 ? 99 : 0
   const grandTotal = cartTotal + shippingCharge
 
@@ -36,6 +55,12 @@ export default function CartPage() {
   }
 
   const handleBuyNow = async () => {
+    if (authLoading) return
+    if (!user) {
+      sessionStorage.setItem('checkoutShippingDetails', JSON.stringify(shippingDetails))
+      router.push('/login?returnTo=%2Fcart')
+      return
+    }
     // Validate inputs
     if (
       !shippingDetails.firstName.trim() ||
@@ -87,6 +112,7 @@ export default function CartPage() {
       }
 
       setOrderSuccess(true)
+      sessionStorage.removeItem('checkoutShippingDetails')
       clearCart()
       showToast('Order placed successfully! We will contact you soon.', 'success')
     } catch (error: any) {
@@ -358,7 +384,7 @@ export default function CartPage() {
               {/* Buy Now Button */}
               <button
                 onClick={handleBuyNow}
-                disabled={loading}
+                disabled={loading || authLoading}
                 className="w-full mt-6 bg-accent text-white py-3 rounded-lg font-bold text-base hover:bg-accent-dark transition disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {loading ? (
@@ -370,7 +396,7 @@ export default function CartPage() {
                     Placing Order...
                   </>
                 ) : (
-                  'Buy Now'
+                  authLoading ? 'Checking account...' : user ? 'Buy Now' : 'Login to place order'
                 )}
               </button>
 

@@ -15,6 +15,8 @@ interface Product {
   brandTitle: string
   amount: number
   saleAmount: number
+  rewardAmount: number
+  qrToken: string
   image: string
   urlSlug: string
 }
@@ -33,9 +35,10 @@ export default function AdminProducts() {
   const [editing, setEditing] = useState<Product | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null)
   const [page, setPage] = useState(1)
+  const [categoryOpen, setCategoryOpen] = useState(false)
   const [form, setForm] = useState({
     title: '', description: '', stockId: '', category: '', subCategory: '',
-    brandTitle: '', amount: 0, saleAmount: 0, image: '', urlSlug: '',
+    brandTitle: '', amount: 0, saleAmount: 0, rewardAmount: 0, image: '', urlSlug: '',
   })
 
   useEffect(() => {
@@ -55,7 +58,7 @@ export default function AdminProducts() {
   }
 
   const resetForm = () => {
-    setForm({ title: '', description: '', stockId: '', category: '', subCategory: '', brandTitle: '', amount: 0, saleAmount: 0, image: '', urlSlug: '' })
+    setForm({ title: '', description: '', stockId: '', category: '', subCategory: '', brandTitle: '', amount: 0, saleAmount: 0, rewardAmount: 0, image: '', urlSlug: '' })
     setEditing(null)
     setShowForm(false)
   }
@@ -70,6 +73,7 @@ export default function AdminProducts() {
       brandTitle: product.brandTitle,
       amount: product.amount,
       saleAmount: product.saleAmount,
+      rewardAmount: product.rewardAmount || 0,
       image: product.image,
       urlSlug: product.urlSlug,
     })
@@ -79,6 +83,11 @@ export default function AdminProducts() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (!form.category) {
+      showToast('Please select a category', 'error')
+      setCategoryOpen(true)
+      return
+    }
     try {
       const url = editing ? `/api/products/${editing._id}` : '/api/admin/products'
       const method = editing ? 'PUT' : 'POST'
@@ -146,13 +155,15 @@ export default function AdminProducts() {
                 className="w-full px-3 py-2 border rounded-md text-sm" />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-1">Category</label>
-              <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} required
-                className="w-full px-3 py-2 border rounded-md text-sm">
-                <option value="">Select</option>
-                <option value="TVS">TVS</option>
-                <option value="Bajaj">Bajaj</option>
-              </select>
+              <span id="product-category-label" className="mb-1 block text-sm font-semibold text-gray-700">Category</span>
+              <div className="relative min-w-0 max-w-full">
+                <button type="button" aria-labelledby="product-category-label" aria-expanded={categoryOpen} onClick={() => setCategoryOpen((open) => !open)} className="flex w-full min-w-0 max-w-full items-center justify-between gap-2 rounded-md border bg-white px-3 py-2 text-left text-sm">
+                  <span className={`truncate ${form.category ? 'text-gray-900' : 'text-gray-400'}`}>{form.category || 'Select category'}</span><span className="shrink-0" aria-hidden="true">⌄</span>
+                </button>
+                {categoryOpen && <div role="group" aria-labelledby="product-category-label" className="mt-1 grid w-full min-w-0 max-w-full gap-1 rounded-md border border-gray-200 bg-white p-1 shadow-sm">
+                  {['TVS', 'Bajaj'].map((category) => <button key={category} type="button" onClick={() => { setForm({ ...form, category }); setCategoryOpen(false) }} className={`w-full min-w-0 rounded px-3 py-2 text-left text-sm hover:bg-gray-100 ${form.category === category ? 'font-semibold text-accent' : 'text-gray-700'}`}>{category}</button>)}
+                </div>}
+              </div>
             </div>
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-1">Sub Category</label>
@@ -173,6 +184,10 @@ export default function AdminProducts() {
               <label className="block text-sm font-semibold text-gray-700 mb-1">Sale Amount</label>
               <input type="number" value={form.saleAmount} onChange={(e) => setForm({ ...form, saleAmount: Number(e.target.value) })} required
                 className="w-full px-3 py-2 border rounded-md text-sm" />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-1">Mechanic QR reward</label>
+              <input type="number" min="0" step="0.01" value={form.rewardAmount} onChange={(e) => setForm({ ...form, rewardAmount: Number(e.target.value) })} required className="w-full px-3 py-2 border rounded-md text-sm" />
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-semibold text-gray-700 mb-1">Image</label>
@@ -239,7 +254,7 @@ export default function AdminProducts() {
                     <tr key={product._id} className="border-t">
                       <td className="px-4 py-3">
                         <div className="w-12 h-12 bg-gray-100 rounded overflow-hidden">
-                          <img src={product.image} alt={product.title} className="w-full h-full object-cover" />
+                          {product.image ? <img src={product.image} alt={product.title} className="w-full h-full object-cover" /> : <div className="w-full h-full" aria-label="No product image" />}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-sm font-semibold">{product.title}</td>
@@ -270,7 +285,7 @@ export default function AdminProducts() {
             <div key={product._id} className="bg-white rounded-lg shadow-md p-4">
               <div className="flex gap-3">
                 <div className="w-16 h-16 bg-gray-100 rounded overflow-hidden flex-shrink-0">
-                  <img src={product.image} alt={product.title} className="w-full h-full object-cover" />
+                  {product.image ? <img src={product.image} alt={product.title} className="w-full h-full object-cover" /> : <div className="w-full h-full" aria-label="No product image" />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold text-sm truncate">{product.title}</h3>

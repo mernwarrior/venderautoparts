@@ -8,11 +8,13 @@ interface Order {
   _id: string
   firstName: string
   lastName: string
-  items: { title: string; quantity: number; price: number }[]
+  items: { productId: string; title: string; stockId: string; quantity: number; price: number }[]
   totalAmount: number
+  shippingCharge: number
   grandTotal: number
   status: string
   orderDate: string
+  createdAt?: string
 }
 
 export default function DashboardPage() {
@@ -20,6 +22,9 @@ export default function DashboardPage() {
   const router = useRouter()
   const [orders, setOrders] = useState<Order[]>([])
   const [ordersLoading, setOrdersLoading] = useState(true)
+  const [expandedOrders, setExpandedOrders] = useState<string[]>([])
+
+  const toggleOrder = (id: string) => setExpandedOrders((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id])
 
   useEffect(() => {
     if (!loading && !user) {
@@ -99,7 +104,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-lg shadow-md p-6">
+        <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">
           <h2 className="text-xl font-bold text-primary-dark mb-6">My Orders</h2>
           {ordersLoading ? (
             <div className="flex justify-center py-8">
@@ -119,7 +124,7 @@ export default function DashboardPage() {
                     <tr className="border-b">
                       <th className="pb-3 font-semibold text-gray-600">Order ID</th>
                       <th className="pb-3 font-semibold text-gray-600">Date</th>
-                      <th className="pb-3 font-semibold text-gray-600">Items</th>
+                      <th className="pb-3 font-semibold text-gray-600">Product details</th>
                       <th className="pb-3 font-semibold text-gray-600">Total</th>
                       <th className="pb-3 font-semibold text-gray-600">Status</th>
                     </tr>
@@ -128,8 +133,8 @@ export default function DashboardPage() {
                     {orders.map((order) => (
                       <tr key={order._id} className="border-b last:border-0">
                         <td className="py-4 text-sm font-mono">{order._id.slice(-8)}</td>
-                        <td className="py-4 text-sm">{new Date(order.orderDate).toLocaleDateString()}</td>
-                        <td className="py-4 text-sm">{order.items.length} item(s)</td>
+                        <td className="py-4 text-sm">{new Date(order.orderDate || order.createdAt || '').toLocaleString()}</td>
+                        <td className="py-4 text-sm"><ul className="space-y-1">{order.items.map((item, i) => <li key={`${item.productId}-${i}`}><span className="font-medium">{item.title}</span><span className="block text-xs text-gray-500">Stock ID: {item.stockId} · Qty {item.quantity} × ₹{item.price} = ₹{item.quantity * item.price}</span></li>)}</ul><p className="text-xs text-gray-600 mt-2">Items ₹{order.totalAmount} + Shipping ₹{order.shippingCharge || 0}</p></td>
                         <td className="py-4 text-sm font-semibold">₹{order.grandTotal}</td>
                         <td className="py-4">
                           <span className={`px-2 py-1 rounded text-xs font-semibold ${getStatusColor(order.status)}`}>
@@ -152,8 +157,15 @@ export default function DashboardPage() {
                       </span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-500">{new Date(order.orderDate).toLocaleDateString()}</span>
-                      <span className="text-gray-500">{order.items.length} item(s)</span>
+                      <span className="text-gray-500">{new Date(order.orderDate || order.createdAt || '').toLocaleString()}</span>
+                      <span className="text-gray-500">{order.items.length} product(s)</span>
+                    </div>
+                    <div className="border-t pt-2 space-y-2 text-sm">
+                      {order.items.map((item, i) => <div key={`${item.productId}-${i}`} className="flex justify-between gap-3"><span>{item.title}<span className="block text-xs text-gray-500">Stock ID: {item.stockId} · Qty: {item.quantity} · ₹{item.price} each</span></span><span className="font-medium whitespace-nowrap">₹{item.quantity * item.price}</span></div>)}
+                    </div>
+                    <div className="border-t pt-2 space-y-1 text-sm">
+                      <div className="flex justify-between"><span className="text-gray-500">Items total</span><span>₹{order.totalAmount}</span></div>
+                      <div className="flex justify-between"><span className="text-gray-500">Shipping</span><span>₹{order.shippingCharge || 0}</span></div>
                     </div>
                     <div className="flex justify-between text-sm font-semibold border-t pt-2">
                       <span>Total</span>

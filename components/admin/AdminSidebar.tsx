@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FaTachometerAlt, FaShoppingCart, FaBox, FaEnvelope, FaSignOutAlt, FaUsers, FaTimes, FaBars } from 'react-icons/fa'
+import { FaTachometerAlt, FaShoppingCart, FaBox, FaEnvelope, FaSignOutAlt, FaUsers, FaTimes, FaBars, FaCoins } from 'react-icons/fa'
 import { useAuth } from '@/components/context/AuthContext'
 import { useState } from 'react'
 
@@ -11,6 +11,7 @@ const navItems = [
   { href: '/admin/orders', label: 'Orders', icon: FaShoppingCart },
   { href: '/admin/products', label: 'Products', icon: FaBox },
   { href: '/admin/users', label: 'Users', icon: FaUsers },
+  { href: '/admin/points', label: 'Withdrawals', icon: FaCoins },
   { href: '/admin/contacts', label: 'Contacts', icon: FaEnvelope },
 ]
 

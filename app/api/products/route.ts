@@ -5,7 +5,7 @@ import Product from '@/lib/models/Product'
 export async function GET() {
   try {
     await connectDB()
-    const products = await Product.find().sort({ createdAt: -1 })
+    const products = await Product.find({ rewardAmount: { $not: { $gt: 0 } } }).sort({ createdAt: -1 })
     return Response.json({ products })
   } catch (error) {
     return Response.json({ message: 'Something went wrong' }, { status: 500 })
