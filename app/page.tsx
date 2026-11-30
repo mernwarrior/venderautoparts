@@ -23,7 +23,8 @@ function ProductSection({ title, eyebrow, products, href = '/products' }: { titl
 export default async function Home() {
   const allProducts = await getProducts()
   const recent = allProducts.slice(0, 20)
-  const categories = [...new Set(allProducts.map((product: { category: string }) => product.category).filter(Boolean))]
+  const categorySource = allProducts as Array<{ category: string }>
+  const categories: string[] = [...new Set(categorySource.map((product) => product.category).filter(Boolean))]
   const category = categories.find((name: string) => name.toLowerCase() === 'bajaj')
   const categoryProducts = category ? allProducts.filter((product: { category: string }) => product.category.toLowerCase() === category.toLowerCase()).slice(0, 20) : []
   const deals = [...allProducts].filter((product: { amount: number; saleAmount: number }) => product.amount > product.saleAmount).sort((a: { amount: number; saleAmount: number }, b: { amount: number; saleAmount: number }) => (b.amount - b.saleAmount) - (a.amount - a.saleAmount)).slice(0, 20)
