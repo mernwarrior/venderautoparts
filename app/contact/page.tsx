@@ -191,8 +191,8 @@ export default function Contact() {
                   <div className="text-2xl text-accent mt-1"><FaPhone /></div>
                   <div>
                     <h3 className="font-semibold text-primary-dark mb-1">Phone</h3>
-                    <a href="tel:+919266323328" className="text-gray-600 hover:text-accent">
-                      +91 - 9266323328
+                    <a href="tel:+919646667101" className="text-gray-600 hover:text-accent">
+                      +91 - 9646667101
                     </a>
                   </div>
                 </div>
@@ -202,10 +202,10 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-primary-dark mb-1">Email</h3>
                     <a
-                      href="mailto:venderautoparts@hotmail.com"
+                      href="mailto:k&v-genuineparts@gamil.com"
                       className="text-gray-600 hover:text-accent break-all"
                     >
-                      venderautoparts@hotmail.com
+                      k&v-genuineparts@gamil.com
                     </a>
                   </div>
                 </div>
@@ -215,9 +215,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-primary-dark mb-1">Address</h3>
                     <p className="text-gray-600">
-                      Sidhauli Canal Expreeway, Infront of<br />
-                      International School, Ludhiana (141421)<br />
-                      Punjab, India
+                     Waluj,Aurangabad Pincode:431136
                     </p>
                   </div>
                 </div>
@@ -228,7 +226,7 @@ export default function Contact() {
               <h3 className="text-xl md:text-2xl font-bold mb-4">Need a Quote?</h3>
               <p className="mb-6">Get in touch with us for competitive pricing and bulk orders.</p>
               <a
-                href="tel:+919266323328"
+                href="tel:+919646667101"
                 className="bg-white text-accent px-8 py-3 rounded font-semibold inline-block hover:bg-gray-100 transition-colors"
               >
                 Call Now

@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
 
     const result = await new Promise<any>((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
-        { folder: 'venderautoparts' },
+        { folder: 'K&V-Genuine-parts' },
         (error, result) => {
           if (error) reject(error)
           else resolve(result)

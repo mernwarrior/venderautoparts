@@ -10,7 +10,7 @@ import NavbarWrapper from '@/components/NavbarWrapper'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Vender Auto Parts - Quality Three Wheeler Spare Parts',
+  title: 'K&V  Genuine Parts - Quality Three Wheeler Spare Parts',
   description:
     'High quality three wheeler spare parts for TVS and Bajaj auto rickshaws. Genuine parts with warranty.',
 }

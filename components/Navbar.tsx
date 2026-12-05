@@ -24,16 +24,16 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
       <div className="bg-primary-dark text-white py-2">
         <div className="container-custom flex justify-between items-center text-xs sm:text-sm">
           <div className="flex items-center gap-2 sm:gap-4 min-w-0">
-            <a href="tel:+919266323328" className="flex items-center gap-1 sm:gap-2 hover:text-accent whitespace-nowrap">
+            <a href="tel:+919646667101" className="flex items-center gap-1 sm:gap-2 hover:text-accent whitespace-nowrap">
               <FaPhone className="text-xs flex-shrink-0" />
               <span className="hidden sm:inline">Call Us:</span>
-              <span>+91 - 9266323328</span>
+              <span>+91 - 9646667101</span>
             </a>
           </div>
           <div className="flex items-center gap-1 sm:gap-2 min-w-0">
             <FaEnvelope className="text-xs flex-shrink-0" />
-            <a href="mailto:venderautoparts@hotmail.com" className="hover:text-accent truncate max-w-[120px] sm:max-w-none">
-              venderautoparts@hotmail.com
+            <a href="mailto:k&v-genuineparts@gamil.com" className="hover:text-accent truncate max-w-[120px] sm:max-w-none">
+               k&v-genuineparts@gamil.com
             </a>
           </div>
         </div>
@@ -44,11 +44,22 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
         <div className="container-custom">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <Link href="/" className="flex items-center">
-              <div className="bg-accent text-white px-4 py-2 font-bold text-2xl" style={{clipPath: 'polygon(0 0, 100% 0, 90% 100%, 0% 100%)'}}>
-                VENDER
-              </div>
-            </Link>
+            <Link href="/" className="flex items-center gap-3">
+  <img
+    src="/images/logo.png"
+    alt="K&V Genuine Parts Logo"
+    className="w-38 h-14 object-contain"
+  />
+
+  {/* <div
+    className="bg-accent text-white px-4 py-2 font-bold text-2xl"
+    style={{
+      clipPath: 'polygon(0 0, 100% 0, 90% 100%, 0% 100%)'
+    }}
+  >
+    K&V Genuine Parts
+  </div> */}
+</Link>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-8">

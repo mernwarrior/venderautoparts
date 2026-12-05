@@ -7,7 +7,9 @@ import { useAuth } from '@/components/context/AuthContext'
 import { useState } from 'react'
 
 const navItems = [
+ 
   { href: '/admin', label: 'Dashboard', icon: FaTachometerAlt },
+    { href: '/admin/register', label: 'Register', icon: FaEnvelope },
   { href: '/admin/orders', label: 'Orders', icon: FaShoppingCart },
   { href: '/admin/products', label: 'Products', icon: FaBox },
   { href: '/admin/rewards', label: 'Reward QR', icon: FaQrcode },

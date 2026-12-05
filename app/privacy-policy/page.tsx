@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
 
           <h2 className="text-2xl font-bold text-primary-dark mb-4">Introduction</h2>
           <p className="text-gray-600 mb-6">
-            Vender Auto Parts ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website venderautoparts.com.
+            K&V  Genuine Parts ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website K&V Genuine Parts.
           </p>
 
           <h2 className="text-2xl font-bold text-primary-dark mb-4">Information We Collect</h2>
@@ -55,8 +55,8 @@ export default function PrivacyPolicy() {
           <h2 className="text-2xl font-bold text-primary-dark mb-4">Contact Us</h2>
           <p className="text-gray-600">
             If you have questions about this Privacy Policy, please contact us at:<br />
-            Email: venderautoparts@hotmail.com<br />
-            Phone: +91 - 9266323328
+            Email: k&vgenuineparts@gmail.com<br />
+            Phone: +91 - 9646667101
           </p>
         </div>
       </div>
