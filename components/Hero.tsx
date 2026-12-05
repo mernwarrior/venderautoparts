@@ -49,7 +49,7 @@ export default function Hero() {
           </h1>
 
           <p className="max-w-xl text-sm sm:text-lg lg:text-xl text-gray-100 mb-6 sm:mb-8 leading-relaxed">
-            Premium quality Bajaj, TVS and motorcycle spare parts
+            Premium quality Bajaj spare parts
             with precision engineering and long-lasting durability.
           </p>
 

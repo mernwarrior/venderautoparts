@@ -2,10 +2,16 @@ import { NextRequest } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { connectDB } from '@/lib/mongodb'
 import User from '@/lib/models/User'
-import { createSession } from '@/lib/auth'
+import { requireAdmin } from '@/lib/auth'
 
 export async function POST(req: NextRequest) {
   try {
+    try {
+      await requireAdmin()
+    } catch {
+      return Response.json({ message: 'Only admins can register users' }, { status: 403 })
+    }
+
     const { name, email, password, phone, address, city, pincode, userType } = await req.json()
 
     if (!name || !email || !password) {
@@ -39,8 +45,6 @@ export async function POST(req: NextRequest) {
       userType: userType || 'retailer',
     })
 
-    await createSession(user._id.toString(), 'user')
-
     return Response.json({
       message: 'Registration successful',
       user: {
@@ -59,8 +63,9 @@ export async function POST(req: NextRequest) {
         totalWithdrawn: user.totalWithdrawn,
       },
     }, { status: 201 })
-  } catch (error: any) {
-    console.error('Register error:', error.message, error.stack)
-    return Response.json({ message: error.message || 'Something went wrong' }, { status: 500 })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : 'Something went wrong'
+    console.error('Register error:', message, error instanceof Error ? error.stack : undefined)
+    return Response.json({ message }, { status: 500 })
   }
 }

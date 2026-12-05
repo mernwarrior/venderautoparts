@@ -1,30 +1,10 @@
-import jwt from 'jsonwebtoken'
 import { cookies } from 'next/headers'
 import { connectDB } from './mongodb'
 import User from './models/User'
+import { encrypt, decrypt } from './session'
 
-const secretKey = process.env.JWT_SECRET || 'fallback-secret-key'
-
-export interface SessionPayload {
-  userId: string
-  role: 'user' | 'admin'
-}
-
-export function encrypt(payload: SessionPayload) {
-  return jwt.sign(
-    { userId: payload.userId, role: payload.role },
-    secretKey,
-    { expiresIn: '7d' }
-  )
-}
-
-export function decrypt(session: string) {
-  try {
-    return jwt.verify(session, secretKey) as SessionPayload & { iat: number; exp: number }
-  } catch {
-    return null
-  }
-}
+export type { SessionPayload } from './session'
+export { encrypt, decrypt }
 
 export async function createSession(userId: string, role: 'user' | 'admin') {
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)

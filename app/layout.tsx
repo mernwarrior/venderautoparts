@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import Footer from '@/components/Footer'
 import { CartProvider } from '@/components/context/CartContext'
 import { AuthProvider } from '@/components/context/AuthContext'
 import { ToastProvider } from '@/components/context/ToastContext'
-import NavbarWrapper from '@/components/NavbarWrapper'
+import MechanicGuard from '@/components/MechanicGuard'
+import AppShell from '@/components/AppShell'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -26,9 +26,8 @@ export default function RootLayout({
         <AuthProvider>
           <CartProvider>
             <ToastProvider>
-              <NavbarWrapper />
-              <main className="min-h-screen pb-16 md:pb-0">{children}</main>
-              <Footer />
+              <MechanicGuard />
+              <AppShell>{children}</AppShell>
             </ToastProvider>
           </CartProvider>
         </AuthProvider>

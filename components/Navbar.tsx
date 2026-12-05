@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { FaBars, FaTimes, FaPhone, FaEnvelope, FaShoppingCart, FaUser, FaHome, FaStore, FaQrcode, FaClipboardList, FaBox, FaCoins } from 'react-icons/fa';
+import { useAuth } from '@/components/context/AuthContext';
 
 interface NavbarProps {
   cartCount: number;
@@ -15,8 +16,16 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
   const [productsOpen, setProductsOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const { logout } = useAuth();
+  const isMechanic = user?.role !== 'admin' && user?.userType === 'mechanic';
 
   const toggleMenu = () => setIsOpen(!isOpen);
+  const handleLogout = async () => {
+    setUserMenuOpen(false);
+    await logout();
+    router.push('/');
+  };
 
   return (
     <>
@@ -63,6 +72,8 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
 
             {/* Desktop Menu */}
             <div className="hidden md:flex items-center space-x-8">
+              {!isMechanic && (
+                <>
               <Link href="/" className="text-gray-700 hover:text-accent font-semibold transition-colors">
                 Home
               </Link>
@@ -91,6 +102,14 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
               <Link href="/contact" className="text-gray-700 hover:text-accent font-semibold transition-colors">
                 Contact
               </Link>
+                </>
+              )}
+
+              {isMechanic && (
+                <Link href="/dashboard/rewards" className="text-gray-700 hover:text-accent font-semibold transition-colors flex items-center gap-2">
+                  <FaQrcode /> QR Rewards
+                </Link>
+              )}
 
               {user ? (
                 <div className="relative">
@@ -104,12 +123,12 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
                   {userMenuOpen && (
                     <div className="absolute right-0 mt-2 w-48 bg-white shadow-lg rounded-md py-2"
                       onMouseLeave={() => setUserMenuOpen(false)}>
-                      <Link href="/dashboard" className="block px-4 py-2 hover:bg-gray-100">Dashboard</Link>
-                      {user.userType === 'mechanic' && <Link href="/dashboard/rewards" className="block px-4 py-2 hover:bg-gray-100">QR Rewards / Scan</Link>}
-                      {/* {user.userType === 'mechanic' && <Link href="/dashboard/rewards" className="block px-4 py-2 hover:bg-gray-100">QR Rewards / Scan</Link>} */}
+                      {!isMechanic && <Link href="/dashboard" className="block px-4 py-2 hover:bg-gray-100">Dashboard</Link>}
+                      {isMechanic && <Link href="/dashboard/rewards" className="block px-4 py-2 hover:bg-gray-100">QR Rewards / Scan</Link>}
                       {user.role === 'admin' && (
                         <Link href="/admin" className="block px-4 py-2 hover:bg-gray-100">Admin Panel</Link>
                       )}
+                      <button onClick={handleLogout} className="block w-full text-left px-4 py-2 hover:bg-gray-100">Logout</button>
                     </div>
                   )}
                 </div>
@@ -119,18 +138,20 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
                 </Link>
               )}
 
-              <Link href="/cart" className="relative">
-                <div className="flex items-center gap-2 text-gray-700 hover:text-accent">
-                  <FaShoppingCart className="text-xl" />
-                  <span className="absolute -top-2 -right-3 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-                    {cartCount}
-                  </span>
-                </div>
-              </Link>
+              {!isMechanic && (
+                <Link href="/cart" className="relative">
+                  <div className="flex items-center gap-2 text-gray-700 hover:text-accent">
+                    <FaShoppingCart className="text-xl" />
+                    <span className="absolute -top-2 -right-3 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+                      {cartCount}
+                    </span>
+                  </div>
+                </Link>
+              )}
             </div>
 
             {/* Mobile Menu Button */}
-            <Link href={user ? '/dashboard' : '/login'} aria-label="Profile" className="md:hidden text-xl text-primary p-2">
+            <Link href={isMechanic ? '/dashboard/rewards' : user ? '/dashboard' : '/login'} aria-label="Profile" className="md:hidden text-xl text-primary p-2">
               <FaUser />
             </Link>
             <button onClick={toggleMenu} className="hidden text-2xl text-primary">
@@ -190,7 +211,7 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
                 </>
               ) : (
                 <Link href="/login" className="block text-gray-700 hover:text-accent font-semibold" onClick={toggleMenu}>
-                  Login / Register
+                  Login
                 </Link>
               )}
 
@@ -203,7 +224,7 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
         )}
       </nav>
       <nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 inset-x-0 z-[60] border-t border-gray-200 bg-white/95 backdrop-blur-lg shadow-[0_-4px_20px_rgba(15,23,42,0.08)] safe-area-bottom">
-        <div className="grid grid-cols-5 h-16">
+        <div className={`grid h-16 ${user?.userType === 'mechanic' && user?.role !== 'admin' ? 'grid-cols-1' : 'grid-cols-5'}`}>
           {(user?.role === 'admin' ? [
             { href: '/admin', label: 'Home', icon: FaHome },
             { href: '/admin/orders', label: 'Orders', icon: FaClipboardList },
@@ -211,11 +232,7 @@ export default function Navbar({ cartCount, user }: NavbarProps) {
             { href: '/admin/products', label: 'Products', icon: FaBox },
             { href: '/admin/contacts', label: 'Contact', icon: FaEnvelope },
           ] : user?.userType === 'mechanic' ? [
-            { href: '/', label: 'Home', icon: FaHome },
             { href: '/dashboard/rewards', label: 'Scan', icon: FaQrcode },
-            { href: '/cart', label: `Cart${cartCount ? ` (${cartCount})` : ''}`, icon: FaShoppingCart },
-            { href: '/dashboard/orders', label: 'Orders', icon: FaClipboardList },
-            { href: '/dashboard', label: 'Profile', icon: FaUser },
           ] : [
             { href: '/', label: 'Home', icon: FaHome },
             { href: '/products', label: 'Shop', icon: FaStore },

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { useAuth } from '@/components/context/AuthContext'
 
 export default function LoginPage() {
@@ -13,14 +12,15 @@ export default function LoginPage() {
   const router = useRouter()
   const { login, user } = useAuth()
 
-  const getPostLoginPath = (role?: string) => {
-    if (role === 'admin') return '/admin'
+  const getPostLoginPath = (user?: { role?: string; userType?: string }) => {
+    if (user?.role === 'admin') return '/admin'
+    if (user?.role !== 'admin' && user?.userType === 'mechanic') return '/dashboard/rewards'
     const returnTo = new URLSearchParams(window.location.search).get('returnTo')
     return returnTo?.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/dashboard'
   }
 
   useEffect(() => {
-    if (user) router.replace(getPostLoginPath(user.role))
+    if (user) router.replace(getPostLoginPath(user))
   }, [user, router])
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -31,9 +31,9 @@ export default function LoginPage() {
       await login(email, password)
       const res = await fetch('/api/auth/me')
       const data = await res.json()
-      router.replace(getPostLoginPath(data.user.role))
-    } catch (err: any) {
-      setError(err.message)
+      router.replace(getPostLoginPath(data.user))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login failed')
     } finally {
       setLoading(false)
     }
@@ -42,7 +42,7 @@ export default function LoginPage() {
   if (user) return null
 
   return (
-    <div className="min-h-[calc(100dvh-7.25rem)] flex items-center justify-center bg-gray-50 px-4 py-6 sm:py-10">
+    <div className="min-h-[100dvh] flex items-center justify-center bg-gray-50 px-4 py-6 sm:py-10">
       <div className="w-full max-w-md rounded-lg bg-white p-5 shadow-md sm:p-8">
         <h1 className="text-3xl font-bold text-primary-dark text-center mb-8">Login</h1>
         {error && (
@@ -64,9 +64,6 @@ export default function LoginPage() {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
-        <p className="text-center text-gray-600 mt-6">
-          Don&apos;t have an account? <Link href="/register" className="text-accent hover:underline font-semibold">Register</Link>
-        </p>
       </div>
     </div>
   )
